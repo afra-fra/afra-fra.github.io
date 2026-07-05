@@ -111,7 +111,7 @@ body {
 .welcome-animation {
   clear: both;
   position: relative;
-  width: min(100%, 170px);
+  width: min(100%, 145px);
   aspect-ratio: 832 / 720;
   margin: 0 auto 2rem;
   overflow: hidden;
@@ -121,7 +121,7 @@ body {
   content: "";
   position: absolute;
   right: 0;
-  bottom: 0;
+  bottom: -6px;
   width: 68px;
   height: 24px;
   background: #ffffff;
@@ -165,7 +165,7 @@ section {
   }
 
   .welcome-animation {
-    width: min(100%, 160px);
+    width: min(100%, 135px);
     margin-bottom: 1.35rem;
   }
 
