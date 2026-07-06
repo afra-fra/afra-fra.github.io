@@ -195,6 +195,10 @@ section {
     width: 153.85%;
   }
 
+  .welcome-animation.is-night-video::after {
+    display: none;
+  }
+
   .photo-credit {
     margin-bottom: 1rem;
   }
