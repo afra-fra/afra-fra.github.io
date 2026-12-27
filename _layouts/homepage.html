@@ -73,25 +73,6 @@
   </head>
   <body>
     <div class="wrapper">
-      <div class="welcome-animation">
-        <video
-          class="welcome-animation-video"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          aria-hidden="true"
-          data-day-src="{{ '/assets/media/little-star.mp4' | relative_url }}"
-          data-night-src="{{ '/assets/media/sleeping.mp4' | relative_url }}"
-          data-night-loop-end="2.1"
-          data-animation-version="night-20260705"
-        >
-          <source src="{{ '/assets/media/little-star.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-credit">Video credit: made with ChatGPT and Kling AI</div>
-
       <header>
         
         {% if site.avatar %}
@@ -173,51 +154,6 @@
 
     </div>
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
-    <script>
-      (function() {
-        var hour = new Date().getHours();
-        var forceNightPreview = new URLSearchParams(window.location.search).has('previewNight');
-        var isNight = forceNightPreview || hour >= 23 || hour < 7;
-        var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        document.querySelectorAll('.welcome-animation-video').forEach(function(video) {
-          var container = video.closest('.welcome-animation');
-          var source = video.querySelector('source');
-          var selectedSrc = isNight ? video.dataset.nightSrc : video.dataset.daySrc;
-          var nightLoopEnd = parseFloat(video.dataset.nightLoopEnd || '0');
-
-          if (container) {
-            container.classList.toggle('is-night-video', isNight);
-          }
-
-          if (source && selectedSrc && source.getAttribute('src') !== selectedSrc) {
-            source.setAttribute('src', selectedSrc);
-            video.load();
-          }
-
-          if (isNight && nightLoopEnd > 0) {
-            video.loop = false;
-            video.addEventListener('timeupdate', function() {
-              if (video.currentTime >= nightLoopEnd) {
-                video.currentTime = 0;
-                video.play();
-              }
-            });
-            video.addEventListener('ended', function() {
-              video.currentTime = 0;
-              video.play();
-            });
-          }
-
-          if (prefersReducedMotion) {
-            video.removeAttribute('autoplay');
-            video.pause();
-          } else {
-            video.play().catch(function() {});
-          }
-        });
-      })();
-    </script>
     {% if site.google_analytics %}
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
